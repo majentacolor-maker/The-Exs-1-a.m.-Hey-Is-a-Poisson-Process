@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0.95in,top=0.85in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+% ---- author block: change these three lines to rebrand the paper ----
+\newcommand{\authorname}{Jimmy Edgar}
+\newcommand{\authoraffil}{Independent Researcher, Department of Nocturnal Point Processes}
+\newcommand{\footerline}{@jimmyedgar $\cdot$ Working Paper No.\ $1-e^{-1}$}
+% ----------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\ttfamily \footerline}
+\fancyfoot[R]{\small \thepage}
+
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\hey}{\text{``hey''}}
+
+\title{\vspace{-1.2cm}\Large The Ex's 1 a.m.\ ``Hey'' Is a Poisson Process: Intensity Estimates, a New Year's Eve Theorem, and a Proof That It Does Not Matter How Long It Has Been}
+\author{\authorname\\[2pt]\normalsize \authoraffil}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent We model the messages ``hey'', ``u up?'' and ``random but I just drove past our old place'' sent by an ex as a non-homogeneous Poisson process whose intensity peaks at 1 a.m., doubles at weekends and spikes on Valentine's Day, birthdays, the anniversary, New Year's Eve and the two nights after the ex's next breakup. Under an explicit calibration the expected number of heys is exactly 15 per year, a hey-free year has probability $e^{-15}$, about one in 3.3 million, and on New Year's Eve the probability of at least one hey is exactly $1-1/e\approx63.2\%$. Half of all heys arrive between 11:15 p.m.\ and 2:45 a.m.; one in 1{,}764 arrives during business hours. The process is memoryless: the expected wait for the next hey is about $31.5$ days whether the last one was eleven minutes ago or eleven months ago. Exes superpose, so with three of them New Year's Eve is $95\%$ certain. Finally, the silence you are currently in is, on average, twice as long as a typical silence, which is why it has never been this long.
+\end{abstract}
+
+\section{Model}
+
+\begin{definition}[Ex process]\label{def:ex}
+Time $t$ is measured in hours. \emph{Night} $d$ is the interval from noon on day $d$ to noon on day $d+1$, and $\tau(t)\in[0,24)$ is the clock time. The heys sent by one ex form a Poisson process $N(t)$ \cite{poisson1837,kingman1993} with intensity
+\[
+\lambda(t)=\frac{\mu}{24}\,w_{d(t)}\,h\big(\tau(t)\big),\qquad
+h(\tau)=\tfrac{8}{35}\Big(1+\cos\tfrac{2\pi(\tau-1)}{24}\Big)^{4},
+\]
+where $\mu>0$ is the weeknight rate, $w_d\ge1$ is the weight of night $d$, and $h$ is the \emph{1 a.m.\ profile}. The process does not depend on its own history, or on yours.
+\end{definition}
+
+\begin{theorem}[Main theorem]\label{thm:main}
+With $\mu=1/40$, weekend weight $2$ and the special nights of Table~\ref{tab:cal}:
+\begin{enumerate}\itemsep0pt
+\item[(i)] the number of heys in a year is Poisson with mean exactly $15$, so a hey-free year has probability $e^{-15}\approx3.06\times10^{-7}$;
+\item[(ii)] on New Year's Eve the expected number of heys is exactly one, and $\Pr(\text{at least one})=1-1/e\approx63.2\%$;
+\item[(iii)] given everything that has happened up to time $s$, the wait for the next hey has survival function $\exp\!\big(-\int_s^{s+u}\lambda\big)$. It depends on the clock and not on how long it has been; from Monday noon in an ordinary week its mean is $31.5$ days.
+\end{enumerate}
+\end{theorem}
+
+\noindent Parts (i) and (ii) are proved in Section~\ref{sec:cal} and part (iii) in Section~\ref{sec:memory}.
+
+\section{The 1 a.m.\ Profile}
+
+\begin{lemma}[Wallis]\label{lem:wallis}
+For every integer $n\ge1$, the average of $(1+\cos\theta)^n$ over a period is $\binom{2n}{n}/2^n$. Its maximum, $2^n$, therefore exceeds its average by the factor $4^n/\binom{2n}{n}\sim\sqrt{\pi n}$.
+\end{lemma}
+
+\begin{proof}
+$1+\cos\theta=2\cos^2(\theta/2)$, and $\cos^{2n}\phi=4^{-n}(e^{i\phi}+e^{-i\phi})^{2n}$ has constant term $4^{-n}\binom{2n}{n}$, which is its average. Multiply by $2^n$. The asymptotic is Stirling's formula.
+\end{proof}
+
+\begin{corollary}\label{cor:night}
+$\int h=24$ over any interval of length $24$, so the expected number of heys on night $d$ is exactly $\mu w_d$. The 1 a.m.\ intensity is $128/35\approx3.66$ times the nightly average, and the 1 p.m.\ intensity is zero.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:wallis} with $n=4$ gives average $70/16=35/8$, which the factor $8/35$ normalises to $1$; $h$ is $24$-periodic, so any window of length $24$ is a full period. The peak is $2^4\cdot8/35=128/35$. At $\tau=13$ the cosine is $-1$.
+\end{proof}
+
+\begin{proposition}[When heys arrive]\label{prop:when}
+Given that a hey arrives on a given night, its clock time has density $h/24$. Half of all heys arrive between 11:15 p.m.\ and 2:45 a.m.\ (more precisely, from 11:14:32 p.m.\ to 2:45:28 a.m.), $29.8\%$ arrive between midnight and 2 a.m., and $0.057\%$, or one in $1{,}764$, arrive between 9 a.m.\ and 5 p.m.
+\end{proposition}
+
+\begin{proof}
+Given $N(I)=1$ on an interval $I$, a Poisson point is distributed on $I$ with density $\lambda/\int_I\lambda$ \cite{kingman1993}; on a single night $\lambda\propto h$. The central half-width $a$ solving $\int_{1-a}^{1+a}h=12$ is $a=1.758$ hours, and the other numbers are the integrals of $h/24$ over the stated windows.
+\end{proof}
+
+\begin{remark}
+By Corollary~\ref{cor:night}, a hey at 1 p.m.\ occurs with density zero. A message received at that time is not a hey. It is, in our experience, a wedding invitation.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth, height=5.4cm,
+  xmin=0, xmax=168, ymin=0, ymax=9,
+  xtick={12,36,60,84,108,132,156}, xticklabels={Mon,Tue,Wed,Thu,Fri,Sat,Sun},
+  major x tick style={draw=none},
+  extra x ticks={24,48,72,96,120,144}, extra x tick labels={},
+  extra x tick style={grid=major,major grid style={gray!25}},
+  ylabel={$\lambda(t)$, heys per $1000$ hours},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  samples=673, domain=0:168]
+  \fill[gray!12] (axis cs:9,0) rectangle (axis cs:17,9);
+  \node[font=\scriptsize,gray!50!black,align=center] at (axis cs:13,6.6) {9 to 5:\\1 in\\1{,}764};
+  \addplot[very thick,blue!70!black] {1000*(1/40)/24*(1+(x>=108)*(x<156))*(8/35)*(1+cos(deg(2*pi*(x-1)/24)))^4};
+  \node[font=\scriptsize,anchor=south] at (axis cs:121,7.65) {1 a.m.\ Saturday};
+  \node[font=\scriptsize,anchor=south] at (axis cs:25,3.85) {1 a.m.\ Tuesday};
+\end{axis}
+\end{tikzpicture}
+\caption{Intensity of the ex process over an ordinary week (Definition~\ref{def:ex}, $\mu=1/40$). Each night carries expected mass $\mu w_d$: $0.025$ heys on a weeknight and $0.05$ on Friday and Saturday nights. The shaded band is business hours.}
+\label{fig:week}
+\end{figure}
+
+\section{Calibration}\label{sec:cal}
+
+The weights in Table~\ref{tab:cal} are illustrative. They were not estimated from data, and the reader is invited to substitute their own ex. We use a stylised year of 52 weeks plus New Year's Eve, and assume that every other special night falls on a weeknight, which is pessimistic.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+night & count & weight $w_d$ & expected heys $\mu w_d\times$count\\
+\midrule
+ordinary weeknight & 254 & 1 & 6.35\\
+Friday or Saturday & 104 & 2 & 5.20\\
+Valentine's Day & 1 & 12 & 0.30\\
+your birthday & 1 & 8 & 0.20\\
+their birthday & 1 & 6 & 0.15\\
+the anniversary & 1 & 32 & 0.80\\
+two nights after their next breakup & 2 & 20 & 1.00\\
+New Year's Eve & 1 & 40 & 1.00\\
+\midrule
+year & 365 & & \textbf{15.00}\\
+\bottomrule
+\end{tabular}
+\caption{Calibration, with $\mu=1/40$. The 260 weeknights of a 52-week year lose six to special occasions.}
+\label{tab:cal}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(i)--(ii)]
+The number of points of a Poisson process in a set $A$ is Poisson with mean $\int_A\lambda$ \cite{kingman1993}. By Corollary~\ref{cor:night}, $\int_{\text{year}}\lambda=\mu\sum_dw_d=\tfrac1{40}(254+208+12+8+6+32+40+40)=\tfrac{600}{40}=15$, and $\Pr(N=0)=e^{-15}$. On New Year's Eve the mean is $\mu\cdot40=1$, and $\Pr(N\ge1)=1-e^{-1}$.
+\end{proof}
+
+\begin{corollary}[The modal year]
+The most likely number of heys in a year is $14$, and also $15$: the two are exactly tied, since $\Pr(N=15)/\Pr(N=14)=15/15$. A year with $20$ or more heys has probability $12.5\%$.
+\end{corollary}
+
+\begin{remark}
+The Poisson distribution was first fitted to data by counting soldiers of the Prussian cavalry killed by horse kicks \cite{bortkiewicz1898}. The present application concerns a comparable impact, received at a less reasonable hour.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth, height=5.4cm,
+  xmin=0, xmax=370, ymin=0, ymax=1.15,
+  xtick={1,32,60,91,121,152,182,213,244,274,305,335},
+  xticklabels={Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec},
+  ylabel={expected heys per night, $\mu w_d$},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize}]
+  \addplot[ycomb,blue!55!black,thin,mark=none] coordinates {(1,0.0250) (2,0.0250) (3,0.0250) (4,0.0250) (5,0.0500) (6,0.0500) (7,0.0250) (8,0.0250) (9,0.0250) (10,0.0250) (11,0.0250) (12,0.0500) (13,0.0500) (14,0.0250) (15,0.0250) (16,0.0250) (17,0.0250) (18,0.0250) (19,0.0500) (20,0.0500) (21,0.0250) (22,0.0250) (23,0.0250) (24,0.0250) (25,0.0250) (26,0.0500) (27,0.0500) (28,0.0250) (29,0.0250) (30,0.0250) (31,0.0250) (32,0.0250) (33,0.0500) (34,0.0500) (35,0.0250) (36,0.0250) (37,0.0250) (38,0.0250) (39,0.0250) (40,0.0500) (41,0.0500) (42,0.0250) (43,0.0250) (44,0.0250) (46,0.0250) (47,0.0500) (48,0.0500) (49,0.0250) (50,0.0250) (51,0.0250) (52,0.0250) (53,0.0250) (54,0.0500) (55,0.0500) (56,0.0250) (57,0.0250) (58,0.0250) (59,0.0250) (60,0.0250) (61,0.0500) (62,0.0500) (63,0.0250) (64,0.0250) (65,0.0250) (66,0.0250) (67,0.0250) (68,0.0500) (69,0.0500) (70,0.0250) (71,0.0250) (72,0.0250) (73,0.0250) (74,0.0250) (75,0.0500) (76,0.0500) (77,0.0250) (78,0.0250) (79,0.0250) (80,0.0250) (81,0.0250) (82,0.0500) (83,0.0500) (84,0.0250) (85,0.0250) (86,0.0250) (87,0.0250) (88,0.0250) (89,0.0500) (90,0.0500) (91,0.0250) (92,0.0250) (93,0.0250) (94,0.0250) (95,0.0250) (96,0.0500) (97,0.0500) (98,0.0250) (99,0.0250) (100,0.0250) (101,0.0250) (102,0.0250) (103,0.0500) (104,0.0500) (105,0.0250) (106,0.0250) (107,0.0250) (108,0.0250) (109,0.0250) (110,0.0500) (111,0.0500) (112,0.0250) (113,0.0250) (114,0.0250) (115,0.0250) (116,0.0250) (117,0.0500) (118,0.0500) (119,0.0250) (120,0.0250) (121,0.0250) (122,0.0250) (123,0.0250) (124,0.0500) (125,0.0500) (126,0.0250) (127,0.0250) (129,0.0250) (130,0.0250) (131,0.0500) (132,0.0500) (133,0.0250) (134,0.0250) (135,0.0250) (136,0.0250) (137,0.0250) (138,0.0500) (139,0.0500) (140,0.0250) (141,0.0250) (142,0.0250) (143,0.0250) (144,0.0250) (145,0.0500) (146,0.0500) (147,0.0250) (148,0.0250) (149,0.0250) (150,0.0250) (151,0.0250) (152,0.0500) (153,0.0500) (154,0.0250) (155,0.0250) (156,0.0250) (157,0.0250) (158,0.0250) (159,0.0500) (160,0.0500) (161,0.0250) (162,0.0250) (163,0.0250) (164,0.0250) (165,0.0250) (166,0.0500) (167,0.0500) (168,0.0250) (169,0.0250) (170,0.0250) (171,0.0250) (172,0.0250) (173,0.0500) (174,0.0500) (175,0.0250) (176,0.0250) (177,0.0250) (178,0.0250) (179,0.0250) (180,0.0500) (181,0.0500) (182,0.0250) (183,0.0250) (184,0.0250) (185,0.0250) (186,0.0250) (187,0.0500) (188,0.0500) (189,0.0250) (190,0.0250) (191,0.0250) (193,0.0250) (194,0.0500) (195,0.0500) (196,0.0250) (197,0.0250) (198,0.0250) (199,0.0250) (200,0.0250) (201,0.0500) (202,0.0500) (203,0.0250) (204,0.0250) (205,0.0250) (206,0.0250) (207,0.0250) (208,0.0500) (209,0.0500) (210,0.0250) (211,0.0250) (212,0.0250) (213,0.0250) (214,0.0250) (215,0.0500) (216,0.0500) (217,0.0250) (218,0.0250) (219,0.0250) (220,0.0250) (221,0.0250) (222,0.0500) (223,0.0500) (224,0.0250) (225,0.0250) (226,0.0250) (227,0.0250) (228,0.0250) (229,0.0500) (230,0.0500) (231,0.0250) (232,0.0250) (233,0.0250) (234,0.0250) (235,0.0250) (236,0.0500) (237,0.0500) (238,0.0250) (239,0.0250) (240,0.0250) (241,0.0250) (242,0.0250) (243,0.0500) (244,0.0500) (245,0.0250) (246,0.0250) (247,0.0250) (248,0.0250) (249,0.0250) (250,0.0500) (251,0.0500) (252,0.0250) (253,0.0250) (254,0.0250) (255,0.0250) (256,0.0250) (257,0.0500) (258,0.0500) (259,0.0250) (260,0.0250) (261,0.0250) (263,0.0250) (264,0.0500) (265,0.0500) (266,0.0250) (267,0.0250) (268,0.0250) (269,0.0250) (270,0.0250) (271,0.0500) (272,0.0500) (273,0.0250) (274,0.0250) (275,0.0250) (276,0.0250) (277,0.0250) (278,0.0500) (279,0.0500) (280,0.0250) (281,0.0250) (282,0.0250) (283,0.0250) (284,0.0250) (285,0.0500) (286,0.0500) (287,0.0250) (288,0.0250) (289,0.0250) (290,0.0250) (291,0.0250) (292,0.0500) (293,0.0500) (294,0.0250) (295,0.0250) (296,0.0250) (297,0.0250) (298,0.0250) (299,0.0500) (300,0.0500) (301,0.0250) (302,0.0250) (303,0.0250) (304,0.0250) (305,0.0250) (306,0.0500) (307,0.0500) (308,0.0250) (309,0.0250) (310,0.0250) (311,0.0250) (312,0.0250) (313,0.0500) (314,0.0500) (315,0.0250) (316,0.0250) (317,0.0250) (320,0.0500) (321,0.0500) (322,0.0250) (323,0.0250) (324,0.0250) (325,0.0250) (326,0.0250) (327,0.0500) (328,0.0500) (329,0.0250) (330,0.0250) (331,0.0250) (332,0.0250) (333,0.0250) (334,0.0500) (335,0.0500) (336,0.0250) (337,0.0250) (338,0.0250) (339,0.0250) (340,0.0250) (341,0.0500) (342,0.0500) (343,0.0250) (344,0.0250) (345,0.0250) (346,0.0250) (347,0.0250) (348,0.0500) (349,0.0500) (350,0.0250) (351,0.0250) (352,0.0250) (353,0.0250) (354,0.0250) (355,0.0500) (356,0.0500) (357,0.0250) (358,0.0250) (359,0.0250) (360,0.0250) (361,0.0250) (362,0.0500) (363,0.0500) (364,0.0250)};
+  \addplot[ycomb,red!70!black,very thick,mark=*,mark size=1.4pt] coordinates {(45,0.30) (128,0.20) (192,0.80) (262,0.15) (318,0.50) (319,0.50) (365,1.00)};
+  \node[font=\scriptsize,anchor=south] at (axis cs:45,0.31) {Valentine's};
+  \node[font=\scriptsize,anchor=south] at (axis cs:128,0.21) {your birthday};
+  \node[font=\scriptsize,anchor=south] at (axis cs:192,0.81) {anniversary};
+  \node[font=\scriptsize,anchor=south] at (axis cs:262,0.16) {their birthday};
+  \node[font=\scriptsize,anchor=south,align=center] at (axis cs:312,0.51) {their next\\breakup};
+  \node[font=\scriptsize,anchor=east] at (axis cs:362,1.0) {New Year's Eve, $1-1/e$};
+\end{axis}
+\end{tikzpicture}
+\caption{The calibrated year (Table~\ref{tab:cal}). Blue: ordinary nights, $0.025$ on weeknights and $0.05$ at weekends. Red: special nights. The total area is exactly $15$ heys. Special dates are illustrative; yours are worse.}
+\label{fig:year}
+\end{figure}
+
+\section{Memorylessness, Superposition and Thinning}\label{sec:memory}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(iii)]
+A Poisson process has independent increments, so given the history up to $s$, which includes the time since the last hey, $N(s,s+u]$ is still Poisson with mean $\Lambda(s,s+u)=\int_s^{s+u}\lambda$. The wait $W_s$ exceeds $u$ exactly when this count is zero, so $\Pr(W_s>u\mid\mathcal F_s)=e^{-\Lambda(s,s+u)}$, which is a function of $s$ and $u$ alone, and $\mathbb E[W_s\mid\mathcal F_s]=\int_0^\infty e^{-\Lambda(s,s+u)}\,du$. Over ordinary weeks $\Lambda$ grows by $9\mu=0.225$ per week, and numerical integration from Monday noon gives $755.8$ hours, or $31.5$ days.
+\end{proof}
+
+\noindent In words: no matter how long it has been, the ex is no closer to texting. Eleven months of silence are not evidence of growth, and do not make a hey due.
+
+\begin{proposition}[It has never been this long]\label{prop:inspect}
+For a homogeneous Poisson process of rate $r$, the expected length of the silence that contains a fixed time $t$ is $(2-e^{-rt})/r$, which tends to $2/r$: twice the mean gap. At the average annual rate $r=15$ per year, the typical gap is $24.3$ days and the silence you are in is expected to last $48.7$ days.
+\end{proposition}
+
+\begin{proof}
+The silence containing $t$ is the time since the last hey, $\min(t,E_1)$, plus the time to the next, $E_2$, with $E_1,E_2$ independent exponentials of rate $r$ by time reversal and Theorem~\ref{thm:main}(iii). Then $\mathbb E\min(t,E_1)=(1-e^{-rt})/r$ and $\mathbb E E_2=1/r$. This is the waiting-time paradox \cite{feller1971}: long silences are more likely to contain the moment you check.
+\end{proof}
+
+\begin{theorem}[Superposition and thinning]\label{thm:superpose}
+(a) If $K$ exes send heys as independent Poisson processes with intensities $\lambda_1,\dots,\lambda_K$, the combined heys form a Poisson process with intensity $\sum_k\lambda_k$. If $\lambda_k=c_k\lambda$, each hey comes from ex $k$ with probability $c_k/\sum_jc_j$, independently of its time. (b) If you answer each hey independently with probability $q$, the answered and the ignored heys are independent Poisson processes with intensities $q\lambda$ and $(1-q)\lambda$.
+\end{theorem}
+
+\begin{proof}
+Both are the superposition and colouring theorems for Poisson processes \cite{kingman1993}. For (a), counts on disjoint sets stay independent, and a sum of independent Poisson variables is Poisson with the summed mean. For (b), colour each point independently.
+\end{proof}
+
+\begin{corollary}[Roster effects]
+With $K$ identically calibrated exes, New Year's Eve brings at least one hey with probability $1-e^{-K}$: $86.5\%$ for two and $95.0\%$ for three. The timestamp carries no information about which ex it is.
+\end{corollary}
+
+\begin{corollary}[Leaving them on read]
+By Theorem~\ref{thm:superpose}(b), the heys you ignore and the heys you answer are independent processes. You are, in effect, dealing with two different exes, neither of whom is affected by the other.
+\end{corollary}
+
+\begin{remark}[Drafts]
+A non-homogeneous Poisson process can be simulated by thinning a homogeneous one that runs at the peak rate \cite{lewis1979}. Read literally, the ex drafts heys at the Saturday 1 a.m.\ rate, $1.28$ per week, and sends each draft with probability $\lambda(t)/\lambda_{\max}$. In an ordinary week only $315/1792\approx17.6\%$ of drafts are sent. The other $82.4\%$ are deleted, mostly in the afternoon.
+\end{remark}
+
+\begin{remark}[Self-excitation]
+Definition~\ref{def:ex} assumes replies do not raise the intensity. If each reply triggers further heys, the process is a Hawkes process \cite{hawkes1971}, which is stationary only if each hey generates, on average, fewer than one further hey. The explosive regime is known in the applied literature as getting back together, and is outside the scope of this paper.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5cm,
+  xmin=-0.8, xmax=32.8, ymin=0, ymax=0.125,
+  xlabel={heys in a year}, ylabel={probability},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize}]
+  \addplot[ycomb,very thick,blue!60!black,mark=*,mark size=1.3pt] coordinates {(0,0.00000) (1,0.00000) (2,0.00003) (3,0.00017) (4,0.00065) (5,0.00194) (6,0.00484) (7,0.01037) (8,0.01944) (9,0.03241) (10,0.04861) (11,0.06629) (12,0.08286) (13,0.09561) (14,0.10244) (15,0.10244) (16,0.09603) (17,0.08474) (18,0.07061) (19,0.05575) (20,0.04181) (21,0.02986) (22,0.02036) (23,0.01328) (24,0.00830) (25,0.00498) (26,0.00287) (27,0.00160) (28,0.00086) (29,0.00044) (30,0.00022) (31,0.00011) (32,0.00005)};
+  \addplot[ycomb,very thick,red!70!black,mark=*,mark size=1.6pt] coordinates {(14,0.10244) (15,0.10244)};
+  \node[font=\scriptsize,anchor=west,red!60!black] at (axis cs:16,0.112) {mode: 14 and 15, exactly tied};
+  \node[font=\scriptsize,anchor=west,align=left] at (axis cs:0,0.06) {zero heys:\\$e^{-15}\approx3\times10^{-7}$};
+  \node[font=\scriptsize,anchor=west] at (axis cs:21,0.05) {$\ge20$ heys: $12.5\%$};
+\end{axis}
+\end{tikzpicture}
+\caption{Distribution of the annual number of heys, Poisson with mean $15$ (Theorem~\ref{thm:main}(i)).}
+\label{fig:pmf}
+\end{figure}
+
+\section{Conclusion}
+
+The ex's 1 a.m.\ hey is a Poisson process with a peaked daily profile and a calendar of special nights. Under an illustrative calibration it arrives fifteen times a year, at least once on New Year's Eve with probability $1-1/e$, almost never during business hours, and with no regard whatsoever for how long it has been. Exes superpose; ignoring them thins them without affecting them. In companion work we show that the relationship that produced the ex is absorbed into Ghosted with probability $26/37$ \cite{edgar2026d}, which is where this process lives, and that situationships default in about three months \cite{edgar2026c}, which keeps the superposition in Theorem~\ref{thm:superpose} well supplied.
+
+\paragraph{Data and code availability.} None, as is traditional.
+
+\begin{thebibliography}{99}\small
+\bibitem{bortkiewicz1898} L.~von Bortkiewicz. \emph{Das Gesetz der kleinen Zahlen}. Teubner, Leipzig, 1898.
+\bibitem{edgar2026c} J.~Edgar. The situationship is a Ponzi scheme. Working Paper No.\ $t^\star\approx3$, 2026.
+\bibitem{edgar2026d} J.~Edgar. What happens after you text back: The relationship as an absorbing Markov chain. Working Paper No.\ $26/37$, 2026.
+\bibitem{feller1971} W.~Feller. \emph{An Introduction to Probability Theory and Its Applications}, Vol.~II. Wiley, 2nd ed., 1971.
+\bibitem{hawkes1971} A.~G. Hawkes. Spectra of some self-exciting and mutually exciting point processes. \emph{Biometrika}, 58(1):83--90, 1971.
+\bibitem{kingman1993} J.~F.~C. Kingman. \emph{Poisson Processes}. Oxford University Press, 1993.
+\bibitem{lewis1979} P.~A.~W. Lewis and G.~S. Shedler. Simulation of nonhomogeneous Poisson processes by thinning. \emph{Naval Research Logistics Quarterly}, 26(3):403--413, 1979.
+\bibitem{poisson1837} S.-D. Poisson. \emph{Recherches sur la probabilit\'e des jugements en mati\`ere criminelle et en mati\`ere civile}. Bachelier, Paris, 1837.
+\end{thebibliography}
+
+\end{document}
